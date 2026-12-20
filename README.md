@@ -30,3 +30,15 @@ npm test       # 6 kişilik otomatik oyun simülasyonu
 4. Çıkan `https://....up.railway.app` adresini herkese gönder.
 
 Ek ayar gerekmez: Railway `npm start` komutunu ve `PORT` değişkenini otomatik kullanır. Oda durumu bellekte tutulur; sunucu yeniden başlarsa açık odalar sıfırlanır.
+
+## Render'a yayınlama
+Repoda hazır bir `render.yaml` var.
+
+1. [render.com](https://render.com) → GitHub ile giriş yap.
+2. **New → Blueprint** → bu repoyu seç → **Apply**. (Ya da **New → Web Service** → repoyu seç; Build: `npm install`, Start: `npm start`, Instance: Free.)
+3. Deploy bitince çıkan `https://vampir-koylu-xxxx.onrender.com` adresini herkese gönder.
+
+Notlar:
+- Render `PORT` değişkenini kendisi verir, ek ayar gerekmez. WebSocket (Socket.IO) desteklenir.
+- Ücretsiz planda 15 dakika kimse girmezse sunucu uyur; ilk açılış ~30-50 sn sürebilir. Oyundan önce linki bir kez açıp uyandırın.
+- Oda durumu bellekte tutulur; sunucu uyursa veya yeniden başlarsa açık odalar sıfırlanır.
