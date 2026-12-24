@@ -5,7 +5,8 @@ W = sys.argv[1]; SR = 48000; FPS = 24
 rng = np.random.default_rng(7)
 J = json.load(open(W + "/seg/script.json")); pause = {s["scene"]: s["pause"] for s in J["scenes"]}
 LEAD = {1: 3.4, 2: 1.2, 3: 1.6, 8: 1.0, 10: 1.0, 13: 1.4, 14: 1.0}
-PITCH = {"MARSH": .93, "ELSIE": .985, "FINCH": 1.03}   # <1: daha kalın
+PITCH = J.get("pitch") or {"MARSH": .93, "ELSIE": .985, "FINCH": 1.03}   # <1: daha kalın
+GAP = J.get("gap") or [.30, .55]   # cümle arası, konuşmacı arası (sn)
 t = 0; scenes = []; clips = []
 for sc in sorted(pause):
     st = t; t += LEAD.get(sc, .8); prev = None
@@ -15,7 +16,7 @@ for sc in sorted(pause):
         idx = np.where(np.abs(a) > .008)[0]; a = a[max(0, idx[0] - 1000):idx[-1] + 2400].copy()
         a[-1900:] *= np.linspace(1, 0, 1900)
         a *= .085 / np.sqrt((a[np.abs(a) > .02] ** 2).mean())
-        if prev is not None: t += .30 if prev == g["line"] else .55
+        if prev is not None: t += GAP[0] if prev == g["line"] else GAP[1]
         g["start"] = t; t += len(a) / SR; g["end"] = t; prev = g["line"]; clips.append((g["start"], a))
     t += pause[sc]; scenes.append(dict(scene=sc, start=st, end=t))
 N = int(t * SR) + SR; voice = np.zeros(N)
@@ -94,6 +95,6 @@ vr = np.stack([voice, voice], 1); out = wet(vr, .10) + wet(fx, .25) + wet(mus, .
 f = int(3 * SR); e = int(t * SR); out = out[:e]; out[-f:] *= np.linspace(1, 0, f)[:, None]
 out = np.tanh(out / np.abs(out).max() * 1.4) * .8; sf.write(W + "/mix.wav", out, SR)
 srt = lambda x: f"{int(x)//3600:02d}:{int(x)//60%60:02d}:{int(x)%60:02d},{int(x%1*1000):03d}"
-open(W + "/ep01.en.srt", "w").write("\n".join(f"{i}\n{srt(g['start'])} --> {srt(g['end']+.15)}\n{g['text']}\n" for i, g in enumerate(J["segs"], 1)))
+open(W + "/altyazi.srt", "w").write("\n".join(f"{i}\n{srt(g['start'])} --> {srt(g['end']+.15)}\n{g['text']}\n" for i, g in enumerate(J["segs"], 1)))
 print("sure %d:%04.1f kare %d" % (t // 60, t % 60, nf)); [print(s["scene"], round(s["start"], 1), round(s["end"], 1)) for s in scenes]
 v = np.sqrt((voice[np.abs(voice) > .02] ** 2).mean()); print("ses/muzik+efekt orani dB", 20*np.log10(v / np.sqrt(((out - 0) ** 2).mean())))

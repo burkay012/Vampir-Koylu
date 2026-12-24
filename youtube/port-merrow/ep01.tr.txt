@@ -1,0 +1,154 @@
+01_00_00 Bu saat, sekiz kırkta durdu.
+01_00_01 Sahibinin kalbi de öyle.
+01_00_02 Dört kişinin, onun ölmesini istemek için bir nedeni vardı.
+01_00_03 İçlerinden birinin mazereti kusursuzdu.
+01_00_04 Bu video bitmeden, katili bulmak için gereken her şeyi göreceksiniz.
+01_00_05 Çoğu kişi yanılıyor, çünkü saate güveniyor.
+02_00_00 Port Merrow'a hoş geldiniz.
+02_00_01 Kasaba kurgu, ama kinler çok gerçek.
+02_00_02 Bu bölümün adı: Yalan Söyleyen Saat.
+03_00_00 Kasım, iki bin dört. Emekli deniz feneri bekçisi Silas Pym, çalışma odasında ölü bulundu.
+03_00_01 Bir komşusu, evin kapısının açık kaldığını görüp polisi aradı.
+03_00_02 Memur Toby Finch, ona çeyrek kala eve vardı.
+03_00_03 Dedektif Ida Crake ise on dakika sonra geldi ve her şeyden önce yere baktı.
+03_01_00 Tek darbe, arkadan.
+03_01_01 Boğuşma sırasında saat duvardan düşmüş, paramparça.
+03_01_02 Tam sekiz kırkı gösteriyor.
+03_01_03 Ölüm saatimiz belli, Dedektif.
+03_02_00 Bu ıslak ayak izleri senin mi?
+03_03_00 Hayır efendim. Ben kenardan dolaştım.
+03_03_01 Geldiğimde buradaydılar, kurumaya başlamışlardı.
+03_04_00 Peki ya Bay Pym'in terlikleri?
+03_05_00 Onlar kupkuru.
+03_06_00 Onu kim öldürmek isterdi?
+03_07_00 Ne kadar vaktiniz var?
+04_00_00 Birinci şüpheli: Marian Pym, kurbanın yeğeni.
+04_00_01 Ev ona miras kalıyor, üstelik kirasını da ödeyemiyor.
+04_01_00 Yedi buçukta elektrikler gitti.
+04_01_01 Bütün kasabada.
+04_01_02 Işıklar gelene kadar karanlıkta oturdum, sonra yürüyüşe çıktım. Evet, yalnızdım.
+04_01_03 Dokuzda Çapa Barı'ndaydım, kapanışa kadar da kaldım. Kime isterseniz sorun.
+04_02_00 Finch gerçekten de sordu.
+04_02_01 Dokuzdan sonra onu orada gören en az on kişi vardı.
+04_02_02 Sekiz kırkta ise onu gören kimse yoktu.
+04_03_00 Amcanızla en son ne zaman konuştunuz?
+04_04_00 Pazar günü. Ondan borç istedim.
+04_04_01 Bana, ben ölünce gelirsin, dedi.
+04_04_02 Kendince şaka yapıyordu.
+05_00_00 İkinci şüpheli: Gideon Marsh, liman şefi.
+05_00_01 Silas'la yıllardır konuşmuyorlardı, sadece bağrışıyorlardı.
+05_01_00 Bütün akşam ofisimdeydim.
+05_01_01 Dokuzdan itibaren telsiz başındaydım, fırtınada bir balıkçı teknesini limana sokuyordum.
+05_01_02 Yarım saat, hiç ara vermeden.
+05_01_03 Hepsi bantta kayıtlı.
+05_02_00 Silas'la neden kavga ediyordunuz?
+05_03_00 Deniz feneri yüzünden. Feneri benim kapattırdığımı düşünüyordu.
+05_03_01 Haklıydı da.
+05_03_02 Ama bu on yıl önceydi.
+05_03_03 Ona vuracak olsaydım, o zaman vururdum.
+05_04_00 Peki dokuzdan önce?
+05_05_00 Dokuzdan önce yalnızdım.
+05_05_01 Yalnız olmak suç mu?
+06_00_00 Üçüncü şüpheli: Elsie Crook.
+06_00_01 Yirmi yıl boyunca Silas'ın evine baktı. Ta ki o sabah kovulana kadar.
+06_01_00 Yirmi yılın sonunda bana akşama kadar süre verdi.
+06_01_01 Eşyalarımı üst katta, yarı karanlıkta topladım.
+06_01_02 Çalışma odasının kapısı kapalıydı, ben de çalmadım.
+06_01_03 Sekiz buçukta evden çıktım.
+06_01_04 Durağa yürüdüm ve dokuza beş kala otobüse bindim.
+06_01_05 Şoför beni tanır.
+06_01_06 Son durağa kadar gittim. Vardığımda dokuz buçuğu geçiyordu.
+06_02_00 Çalışma odasındaki saat,
+06_02_01 doğru çalışır mıydı?
+06_03_00 Saniyesi şaşmazdı. Her sabah radyoya bakıp ben ayarlardım.
+06_03_01 Silas ona hiç dokunmazdı.
+06_03_02 O sakat omuzla zaten uzanamazdı.
+07_00_00 Dördüncü şüpheli: Doktor Felix Thorne.
+07_00_01 Silas'la bilinen bir kavgası yoktu.
+07_00_02 Ama adı, ölen adamın günlüğünde iki kez altı çizilmiş hâlde duruyordu.
+07_01_00 Belediye salonunda, kırk kişiye konuşma yapıyordum.
+07_01_01 Sekizde, ışıklar gelir gelmez başladık ve dokuzda bitirdik.
+07_01_02 Alkışı çok iyi hatırlıyorum, çünkü yağmur tam o anda başladı.
+07_01_03 İkisini ayırt etmek zordu.
+07_02_00 Ya ondan sonra?
+07_03_00 Eve gittim.
+07_03_01 Ama bunun ne önemi var, Dedektif?
+07_03_02 Zavallı adam sekiz kırkta ölmüş diye duydum.
+08_00_00 Demek ki doktor değil. Kırk tanığı var.
+08_00_01 Geriye yeğen, liman şefi ve hizmetçi kalıyor.
+08_00_02 Hiçbiri sekiz kırkta nerede olduğunu kanıtlayamıyor.
+08_00_03 Bence katil yeğeni.
+08_00_04 Paraya ihtiyacı var.
+08_01_00 O zaman neden çekmecedeki onca parayı almadan gitsin?
+08_02_00 Öyleyse hizmetçi.
+08_02_01 O sabah kovulmuştu.
+08_03_00 Yirmi yıldır eline fırsat geçti, anahtarı da vardı.
+08_03_01 Katil ise kapıyı açık bırakıp kaçtı.
+08_03_02 Birisi paniğe kapıldı, Toby.
+08_04_00 Peki hangisi yaptı?
+08_05_00 Sen sekiz kırkta kimin yalnız olduğunu soruyorsun.
+08_05_01 Ben ise neden sekiz kırka inandığımızı soruyorum.
+08_06_00 Saatler yalan söylemez, efendim.
+08_07_00 Söylemez, Toby. Ama yanılabilirler.
+09_00_00 Şimdi sıra sizde.
+09_00_01 Elinizde mum var.
+09_00_02 Saat var.
+09_00_03 Ve ayak izleri var.
+09_00_04 Videoyu durdurun ve cevabınızı yorumlara yazın.
+09_00_05 Sadece kim olduğunu değil,
+09_00_06 nasıl bulduğunuzu da anlatın.
+09_00_07 Marian mı, Marsh mı, Elsie mi, yoksa Doktor Thorne mu?
+09_00_08 On saniyeniz var.
+10_00_00 Elektriği olan bir adam neden mum yakar?
+10_01_00 Elektrik kesintisi.
+10_01_01 Yedi buçuktan sekize kadar.
+10_02_00 Peki bu saat neyle çalışıyor?
+10_03_00 Fişi duvara takılı. Bir dakika!
+10_04_00 Saat, otuz dakika boyunca durdu.
+10_04_01 Elektrik gelince de hiçbir şey olmamış gibi çalışmaya devam etti.
+10_04_02 Yarım saat geri kalarak.
+10_04_03 Elsie saati yalnızca sabahları ayarlardı ve o odaya bir daha hiç girmedi.
+10_04_04 Silas ise saate uzanamıyordu.
+10_04_05 Yani saati kimse düzeltmedi.
+10_05_00 Kısacası o saat sekiz kırkı gösterirken, gerçek saat dokuzu on geçiyordu.
+11_00_00 Bunun kanıtı ayak izleri.
+11_00_01 Yağmur dokuzda başladı.
+11_00_02 Sekiz kırkta sokaklar kuruydu.
+11_00_03 Yani o izleri bırakan kişi, dokuzdan sonra geldi.
+11_00_04 Dokuzu on geçe, Marian bardaydı.
+11_00_05 Marsh telsiz başındaydı.
+11_00_06 Elsie otobüsteydi.
+11_00_07 Nerede olduğu bilinmeyen tek bir kişi vardı.
+11_00_08 Mazereti on dakika önce sona ermiş, beş dakika uzaklıktaki adam.
+12_00_00 Mazeretiniz kusursuzdu, Doktor.
+12_00_01 Ama yanlış saat için.
+12_01_00 Saati ben planlamadım.
+12_01_01 Memur bana sekiz kırk deyince, bunun bir mucize olduğunu düşündüm.
+12_02_00 Bu, Silas'ın kasasından çıktı.
+12_02_01 Bin dokuz yüz seksen yedi tarihli bir ölüm belgesi.
+12_02_02 Boğulan bir denizci.
+12_02_03 Cesedi incelediğinize yemin etmişsiniz.
+12_03_00 Silas, ortada bir ceset olmadığını öğrendi.
+12_03_01 Herkese anlatacaktı.
+12_03_02 Oraya sadece vazgeçmesini istemeye gittim.
+12_04_00 Peki hayır deyince?
+12_05_00 Bana sırtını döndü.
+12_05_01 Sanki bir hiçmişim gibi.
+12_05_02 Sanki bu kasabaya verdiğim otuz yılın hiç değeri yokmuş gibi.
+12_06_00 O belgede kimin adı var, Doktor?
+12_06_01 Kimin kaybolmasına yardım ettiniz?
+12_07_00 Beni tutuklayın, Dedektif.
+12_07_01 Bu soruya cevap vermekten daha güvenli.
+13_00_00 Dava kapandı. Neredeyse.
+13_00_01 Belgenin arkasında bir fotoğraf vardı.
+13_00_02 Deniz feneri, bin dokuz yüz seksen yedi.
+13_00_03 Gülümseyen yedi kişi.
+13_00_04 Birinin yüzü kazınmış.
+13_01_00 Dedektif? İçlerinden tanıdığınız var mı?
+13_02_00 Şuradaki. O benim babam.
+13_03_00 Fotoğrafın arkasında ise Silas'ın el yazısıyla dört kelime vardı.
+13_03_01 İçimizden biri hiç ölmedi.
+14_00_00 Siz mi doktoru yakaladınız, yoksa saat mi sizi yakaladı?
+14_00_01 Yorumlara dürüstçe yazın.
+14_00_02 Fotoğraftaki yüzü kazınmış kişinin kim olduğunu merak ediyorsanız, abone olun.
+14_00_03 Port Merrow'un sakladığı daha çok şey var.

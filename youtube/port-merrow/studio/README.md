@@ -9,3 +9,9 @@ Bölüm, senaryo dosyasından ücretsiz araçlarla üretilir. Biten video büyü
 
 Yazı tipleri (@fontsource): Special Elite, Playfair Display, Inter, Caveat.
 `draw.mjs` karakterler, `sets.mjs` mekânlar, `scenes.mjs` 1. bölümün planlarıdır. İlk ikisi sonraki bölümlerde yeniden kullanılabilir.
+
+## Türkçe sürüm
+
+- Metin: `ep01.tr.txt` (cümle kimlikleri İngilizce ile aynı, böylece sahneler kendiliğinden eşleşir).
+- Ses: `tts_tr.py`, Supertonic 3 (model lisansı OpenRAIL-M, kullanım kısıtlarına bakın). İsimlerin okunuşu `SAY` listesindedir.
+- Ekran yazıları: `lang-tr.json`. Görüntü üretirken `DIL=tr` verin. Türkçe harfler için `eliteX`, `playfairX`, `interX`, `handX` (latin-ext) yazı tipleri gerekir.

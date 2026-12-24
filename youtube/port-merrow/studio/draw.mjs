@@ -14,7 +14,9 @@ export const rect = (c, x, y, w, h, f) => { c.fillStyle = f; c.fillRect(x, y, w,
 export const line = (c, pts, col, lw = 4) => path(c, q => pts.forEach(([x, y], i) => i ? q.lineTo(x, y) : q.moveTo(x, y)), null, col, lw);
 export function grad(c, y0, y1, ...cs) { const g = c.createLinearGradient(0, y0, 0, y1); cs.forEach((k, i) => g.addColorStop(i / (cs.length - 1), k)); return g; }
 export function glow(c, x, y, r, rgb, a) { const g = c.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, `rgba(${rgb},${a})`); g.addColorStop(.4, `rgba(${rgb},${a * .35})`); g.addColorStop(1, `rgba(${rgb},0)`); c.fillStyle = g; c.fillRect(x - r, y - r, 2 * r, 2 * r); }
-export function text(c, s, x, y, size, col, { font = 'Elite', align = 'center', a = 1 } = {}) { c.save(); c.globalAlpha *= a; c.font = `${size}px ${font}`; c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(s, x, y); c.restore(); }
+let DICT = null; export const setDict = d => { DICT = d; };   // ekran yazılarının çevirisi
+export const tx = s => !DICT ? s : s in DICT ? DICT[s] : s.replace(/ PM$/, '');
+export function text(c, s, x, y, size, col, { font = 'Elite', align = 'center', a = 1 } = {}) { c.save(); c.globalAlpha *= a; s = tx(s); c.font = `${size}px ${font}, ${font}X`; c.textAlign = align; c.textBaseline = 'middle'; c.fillStyle = col; c.fillText(s, x, y); c.restore(); }
 
 export function clock(c, x, y, r, h, m, { broken = 0, sec = null, face = C.paper, rim = '#5b3b24' } = {}) {
   at(c, x, y, r / 100, 0, () => {
