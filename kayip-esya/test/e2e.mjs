@@ -112,6 +112,36 @@ const tests = {
     await p.click('#letters');
     assert.match(await p.textContent('dialog[open]'), /ilk eşyayı geri vermişsin/);
   },
+  async 'saat geri alınınca dolum kilitlenmez'() {
+    const p = await open(seed([part(1)], { energy: { value: 0, at: Date.now() + 864e5 } }));
+    await p.clock.install();
+    await p.reload();
+    await p.waitForSelector('[data-cell]');
+    await p.clock.runFor(125000);
+    assert.match(await p.textContent('#energy'), /⚡ 1/);
+  },
+  async 'çift dokunuş kişi seçmez'() {
+    for (const height of [640, 560])
+      for (const caseIndex of [0, 5, 9]) {
+        const p = await open(seed([part(caseIndex ? 6 : 4)], { caseIndex, clues: [true, true, true] }), { width: 360, height });
+        const b = await p.locator('#deliver').boundingBox();
+        const at = [b.x + b.width / 2, b.y + b.height / 2];
+        await p.touchscreen.tap(...at);
+        await p.waitForTimeout(120);
+        await p.touchscreen.tap(...at);
+        await p.waitForTimeout(100);
+        const s = await p.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
+        assert.deepEqual([s.caseIndex, s.letters, s.eliminated], [caseIndex, [], []], `${height}px, vaka ${caseIndex}`);
+      }
+  },
+  async 'yanlış seçimden sonra açıklama görünür'() {
+    const p = await open(seed([part(4)], { clues: [true, true, true] }), { width: 360, height: 560 });
+    await p.click('#deliver');
+    await p.click('[data-claimant="2"]');
+    const y = await p.locator('dialog [role="status"]').boundingBox();
+    assert.match(await p.textContent('dialog [role="status"]'), /Kenan/);
+    assert.ok(y.y >= 0 && y.y + y.height <= 560);
+  },
   async 'final sahnesi ve baştan başlama'() {
     const ids = ['semsiye', 'saat', 'ayi', 'kamera', 'muzik', 'bavul', 'gozluk', 'fener', 'daktilo'];
     const p = await open(seed([part(6)], { caseIndex: 9, letters: ids, clues: [true, true, true] }));

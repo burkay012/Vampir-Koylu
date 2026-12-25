@@ -73,7 +73,7 @@ dialog {
   border: 0; border-radius: 12px; background: var(--tag); color: var(--ink); color-scheme: light;
 }
 dialog::backdrop { background: #081512cc; }
-dialog > * + * { margin-top: 11px; }
+dialog > * + *, .who + .who { margin-top: 11px; }
 dialog h2 { font: 600 23px/1.2 var(--serif); text-align: center; text-wrap: balance; }
 dialog button { display: block; width: 100%; padding: 10px 14px; border-radius: 8px; background: none; font-weight: 600; text-decoration: underline; text-underline-offset: 3px; }
 dialog button.main { background: var(--ink); color: #fff2d2; text-decoration: none; }

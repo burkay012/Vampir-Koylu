@@ -6,6 +6,7 @@ import { itemSvg, lensSvg, crateSvg } from './art.js';
 
 const LOCKED = ['Parçaları birleştirince açılır', 'Eşya belirginleşince açılır', 'Büyüteç yap ve ona dokun'];
 const DRAG_START_PX = 8;
+const TAP_GUARD_MS = 500; // hızlı ikinci dokunuş yeni açılan pencerede seçim yapmasın
 
 export function start(root, storage) {
   root.innerHTML = `
@@ -41,6 +42,10 @@ export function start(root, storage) {
   // --- çizim ---
   function renderEnergy() {
     const now = Date.now();
+    if (now < state.energy.at) { // saat geri alınmış: dolumu bugünden başlat ve kaydet
+      state = { ...state, energy: refill(state.energy, now) };
+      save(storage, state);
+    }
     const ms = msToNext(state.energy, now);
     $('#energy').innerHTML =
       `<b>⚡ ${refill(state.energy, now).value}</b><small>${ms ? `+1: ${clock(ms)}` : 'dolu'}</small>`;
@@ -132,13 +137,18 @@ export function start(root, storage) {
 
   function showClaimants(message = 'Üç kişi de “benim” diyor. İzlere bak, birini seç.') {
     const c = current();
+    const scroll = dialog.open ? dialog.scrollTop : 0;
     show(`<div class="hero">${itemSvg(c.id, c.maxLevel, c.maxLevel)}</div><h2>${c.item} kimin?</h2>
       <ul class="found">${c.clues.map((t, i) => (state.clues[i] ? `<li>${t}</li>` : '')).join('')}</ul>
       ${state.clues[2] ? '' : '<p class="note">Büyüteçle bakarsan bir iz daha bulabilirsin.</p>'}
       <p role="status">${message}</p>
-      ${c.claimants.map((p, i) => `<button class="who" data-claimant="${i}" ${state.eliminated.includes(i) ? 'disabled' : ''}>
-        <b>${p.name}</b><span>${p.statement}</span></button>`).join('')}
+      <div class="people" inert>${c.claimants.map((p, i) => `<button class="who" data-claimant="${i}" ${state.eliminated.includes(i) ? 'disabled' : ''}>
+        <b>${p.name}</b><span>${p.statement}</span></button>`).join('')}</div>
       <button data-close>Biraz daha düşün</button>`);
+    dialog.scrollTop = scroll;
+    if (scroll) dialog.querySelector('[role="status"]').scrollIntoView({ block: 'nearest' });
+    const people = dialog.querySelector('.people');
+    setTimeout(() => { people.inert = false; }, TAP_GUARD_MS);
   }
 
   function give(i) {
@@ -152,10 +162,9 @@ export function start(root, storage) {
       <div class="letter"><small>Nazım Bey'in mektubu, ${state.letters.length}. parça</small><p>${c.letter}</p></div>
       <button class="main" data-close>${state.done ? 'Kapı çalıyor…' : `Sıradaki eşya (+${REWARD} enerji)`}</button>`,
     state.done ? showEnding : null);
-    // Hızlı ikinci dokunuş mektubu okunmadan kapatmasın.
     const next = dialog.querySelector('[data-close]');
     next.disabled = true;
-    setTimeout(() => { next.disabled = false; }, 500);
+    setTimeout(() => { next.disabled = false; }, TAP_GUARD_MS);
   }
 
   const showLetters = () =>

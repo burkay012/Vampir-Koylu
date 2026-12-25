@@ -8,8 +8,8 @@ export const INTRO =
   'Masada kırık eşyalarla dolu bir kutu ve bir not duruyor: “Hepsi sahibini bulsun. O zaman beni anlarsın.”';
 
 export const ENDING =
-  'Elif pusulayı avucuna alıyor. İğne kuzeyi göstermiyor; titreyip kıyıya, eski fenere dönüyor. ' +
-  '“Babamı hiç görmedim,” diyor. “Ama galiba beni nerede beklediğini biliyorum.”';
+  'Elif pusulayı avucuna alıyor. İğne kuzeyi göstermiyor; titreyip açık denize dönüyor. ' +
+  '“Babamı hiç görmedim,” diyor. “Ama bu iğne onu tanıyor.”';
 
 export const CASES = [
   c('semsiye', 'Şemsiye', 4, 1,
@@ -44,7 +44,7 @@ export const CASES = [
      'Vidaları pas içinde. Kuru dağ havası bunu yapmaz.',
      'Körüğünün kıvrımlarında deniz tuzu var.'],
     [['Balıkçı Temel', '“Her sabah gün doğarken bir kare çekerim. Balık olsun olmasın.”'],
-     ['Düğün fotoğrafçısı Orhan', '“Ekmek kapımdır. Stüdyodan dışarı çıkarmam.”'],
+     ['Stüdyo fotoğrafçısı Orhan', '“Ekmek kapımdır. Stüdyodan dışarı çıkarmam.”'],
      ['Dağcı Selin', '“Zirvelere benimle çıktı. Karın ve kayanın arasında yaşadı.”']],
     '“İçindeki filmde Nazım Bey var. İskelede durmuş, boş bir tekneye bakıyor.”',
     'Sahilde küçük bir evde oturduk bir zamanlar. Üç kişi olacaktık. Ben büroda kaldım, onlar gitti. İşim var, dedim. İşim hep vardı.'),
@@ -53,7 +53,7 @@ export const CASES = [
      'İçinde dönen bir figüre yer yok. Yalnız çark ve silindir.',
      'Dişlisi elde kesilmiş. Bir saat çarkı kadar ince.'],
     [['Antikacı Vedat', '“Viyana\'dan getirttim. Ünlü bir fabrikanın işidir.”'],
-     ['Saatçi Agop', '“Eşime evlilik yıldönümümüzde verdim. Çalan şarkıyı yalnız ikimiz biliriz.”'],
+     ['Saatçi Agop', '“Eşime evlilik yıl dönümümüzde verdim. Çalan şarkıyı yalnız ikimiz biliriz.”'],
      ['Balerin İpek', '“Çocukluğumdan kalma. Kapağını açınca küçük balerin dönerdi.”']],
     '“Nazım Bey benden başka bir şey daha istemişti. Kuzeyi göstermeyen bir iğne.”',
     'Bir gün kapıya bir kutu bırakıldı. Gönderen adı yoktu. İçinde kendi verdiğim bir hediye vardı, hiç kullanılmamış. Eşyalar da sahibini arar, bilir misin?'),
@@ -63,7 +63,7 @@ export const CASES = [
      'Astarına sahne boyası bulaşmış.'],
     [['Gelin Zehra', '“Çeyizimdir. Sandık odasından bir gün bile çıkmadı.”'],
      ['Pazarlamacı Ekrem', '“Şehir şehir numune taşırım. Şifresini benden başkası bilmez.”'],
-     ['Tiyatrocu Leyla', '“Kırk şehirde perde açtık birlikte. Her kapağında başka bir hayatım var.”']],
+     ['Tiyatrocu Leyla', '“Kırk şehirde perde açtık birlikte. Kapağını her açışımda başka bir hayatım çıkar.”']],
     '“Bir oyunumuzu her gece izleyen genç bir kız vardı. Hep aynı şeyi sorardı: Burada bir büro varmış?”',
     'Altı eşya geri döndü demek. Artık söyleyebilirim: Kutudaki son eşyanın sahibini baştan beri biliyorum. Otuz yıl bilmiyormuş gibi yaptım.'),
   c('gozluk', 'Gözlük', 6, 0,
@@ -77,12 +77,12 @@ export const CASES = [
     'Yüzlerce mektup yazdım. Hepsi geri döndü. Sonra bir gün biri dönmedi. Bir mektubun geri gelmemesi insanı bu kadar sevindirir mi?'),
   c('fener', 'Fener', 6, 1,
     ['İçinde kömür tozunun izi bile yok.',
-     'Önünde açılıp kapanan bir perde var. Yalnız yol aydınlatmak için gereksiz.',
+     'Önünde açılıp kapanan bir perde var. Yalnızca yolunu aydınlatan birinin işine yaramaz.',
      'Perdenin arkasına gemi işaretlerinin listesi yazılmış.'],
     [['Madenci Bekir', '“Yerin yedi kat altında yolumu o buldu. Kömür karası ondan çıkmaz.”'],
      ['Fener bekçisi Yusuf', '“Sis bastığında büyük ışık yetmez. O zaman bunu elime alırım.”'],
      ['Mahalle bekçisi Dursun', '“Her gece sokakları onunla dolaşırım. Yakarım, yürürüm, o kadar.”']],
-    '“Eski fenerin odasını birine kiraladım. Adını vermedi. Her akşam ışığı üç kez yakıp söndürüyor.”',
+    '“Nazım Bey bana hep aynı şeyi sorardı: Işığın en uzaktan görüldüğü yer neresi?”',
     'Gidiyorum. Büroyu sahipsiz bırakmıyorum, sana bırakıyorum. Beni arama. Ama merak edersen denizin en çok ses çıkardığı yere bak.'),
   c('daktilo', 'Daktilo', 6, 2,
     ['“K” harfi eğri basıyor. Hiçbir resmî evrak bunu kaldırmaz.',
@@ -92,13 +92,13 @@ export const CASES = [
      ['Şair Cahit', '“Geceleri kısa kısa dizeler yazarım. Kâğıdın çoğu boş kalır.”'],
      ['Gazeteci Nermin', '“Son yazımı onda bitirdim. Kimse basmaya cesaret edemedi.”']],
     '“Haberin başlığı şuydu: Kayıp Eşya Bürosu\'nun memuru kimi arıyor? Cevabı buldum. O da seni bulacak.”',
-    'Kızımın adını hiçbir parçaya yazmadım. Çünkü onu ancak kendisi söylerse gerçek olur. Kapı çalınca aç. Korkma. Ben korktum da ne oldu.'),
+    'Kızımın adını hiçbir parçaya yazmadım. Çünkü onu ancak kendisi söylerse gerçek olur. Kapı çalınca aç. Korkma. Ben korktum da ne oldu?'),
   c('pusula', 'Pusula', 6, 1,
     ['Küçük bir ele göre yapılmış. Gemide kullanılacak bir şey değil.',
      'Seri numarası yok. Bundan yalnız bir tane yapılmış.',
      'Altına tek bir kelime kazınmış: “Kızıma”.'],
     [['Kaptan Sinan', '“Otuz yıl gemimin köprüüstünde durdu. Fırtınada bile şaşmadı.”'],
-     ['Elif', '“Ben onu hiç görmedim. Annem anlattı. Bana yapılmış ama verilememiş.”'],
+     ['Elif', '“Ben onu hiç görmedim. Annem anlattı. Bana yapılmış ama elime hiç ulaşmamış.”'],
      ['Koleksiyoncu Nejat', '“Müzayededen aldım. Seri numarasını ezbere söylerim.”']],
     '“Demek gerçekten varmış.”',
     'Demek geldi. O zaman ona söyle: Pusula kuzeyi göstermez. Beni gösterir. Geç kaldım, biliyorum. Ama bu kez bekliyorum.'),
