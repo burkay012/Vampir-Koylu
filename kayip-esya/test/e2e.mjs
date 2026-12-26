@@ -19,6 +19,7 @@ const part = (level) => ({ kind: 'part', level });
 async function open(state, size = { width: 390, height: 844 }) {
   const ctx = await browser.newContext({ viewport: size, hasTouch: true, isMobile: true });
   const page = await ctx.newPage();
+  page.setDefaultTimeout(6000);
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   page.on('pageerror', (e) => errors.push(String(e)));
   if (state)
@@ -45,29 +46,55 @@ async function drag(p, from, to) {
 }
 const shot = (p, n) => SHOTS && p.waitForTimeout(500).then(() => p.screenshot({ path: `${SHOTS}/${n}.png` }));
 
+const saved = (p) => p.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
+const all = { clues: [true, true, true] };
+const ids = ['semsiye', 'saat', 'ayi', 'kamera', 'muzik', 'bavul', 'gozluk', 'fener', 'daktilo'];
+const speech = (p) => p.textContent('.speech');
+
 const tests = {
-  async 'giriş, kutu ve kayıt'() {
+  async 'açılış filmi, kutu ve kayıt'() {
     const p = await open();
-    await shot(p, '1-giris');
-    await p.click('dialog[open] [data-close]');
+    assert.match(await p.textContent('.film'), /Yağmurlu bir geceydi/);
+    await shot(p, '1-film');
+    for (let i = 0; i < 3; i++) { await p.waitForTimeout(450); await p.click('.film .next'); }
+    await p.waitForSelector('.film', { state: 'detached' });
     await p.click('#box');
     assert.equal(await pieces(p), 1);
     assert.match(await p.textContent('#energy'), /59/);
     await p.reload();
     await p.waitForSelector('[data-cell]');
     assert.equal(await pieces(p), 1);
-    assert.match(await p.textContent('#energy'), /59/);
-    assert.equal(await p.locator('dialog[open]').count(), 0);
+    assert.equal(await p.locator('.film').count(), 0);
   },
-  async 'birleştirme ve tahta dışı'() {
+  async 'film sırasında Esc ve yenileme oyunu kilitlemez'() {
+    const p = await open();
+    await p.reload();
+    await p.waitForSelector('.film');
+    await p.keyboard.press('Escape');
+    await p.click('#box');
+    assert.equal(await pieces(p), 1);
+  },
+  async 'birleştirme, iz etiketi ve tahta dışı'() {
     const p = await open(seed([part(1), part(1), part(3), { kind: 'lens', level: 2 }]));
     await drag(p, 0, 1);
     assert.equal(await level(p, 0), null);
     assert.equal(await level(p, 1), '2');
-    assert.match(await p.textContent('#clues'), /Kumaşı/);
+    assert.match(await p.textContent('#toast'), /Kumaşı/);
+    await p.click('[data-trace="0"]');
+    assert.match(await p.textContent('#toast'), /Kumaşı/);
     await drag(p, 1, [195, 5]);
     assert.equal(await level(p, 1), '2');
+    await p.waitForTimeout(3800);
     await shot(p, '2-tahta');
+  },
+  async 'eşya tamamlanma anı'() {
+    const p = await open(seed([part(3), part(3)], { clues: [true, true, false] }));
+    await drag(p, 0, 1);
+    await p.waitForSelector('.reveal');
+    assert.match(await p.textContent('.reveal'), /Şemsiye/);
+    await shot(p, '3-tamam');
+    await p.click('.reveal');
+    await p.waitForSelector('.inquiry');
   },
   async 'yarım kalan sürükleme parçayı bozmaz'() {
     const p = await open(seed([part(1), part(1)]));
@@ -81,10 +108,10 @@ const tests = {
     assert.equal(await level(p, 1), '1');
     assert.equal(await p.locator('.ghost').count(), 0);
   },
-  async 'büyüteç ipucu açar'() {
+  async 'büyüteç izi açar'() {
     const p = await open(seed([{ kind: 'lens', level: 3 }]));
     await cell(p, 0).click();
-    assert.match(await p.textContent('#clues'), /tebeşir/);
+    assert.match(await p.textContent('#toast'), /tebeşir/);
     assert.equal(await pieces(p), 0);
   },
   async 'enerji bitince ve tahta dolunca nedeni söylenir'() {
@@ -97,20 +124,46 @@ const tests = {
     assert.match(await full.textContent('#toast'), /Raflar doldu/);
     assert.match(await full.textContent('#energy'), /60/);
   },
-  async 'yanlış ve doğru teslim'() {
-    const p = await open(seed([part(4)], { clues: [true, true, true] }));
+  async 'sorgu: yakalama, yanlış iz, çıkıp dönme, teslim, zarf'() {
+    const p = await open(seed([part(4)], all));
     await p.click('#deliver');
-    await shot(p, '3-sahipler');
-    await p.click('[data-claimant="0"]');
-    assert.ok(await p.locator('[data-claimant="0"]').isDisabled());
-    await p.click('[data-claimant="1"]');
+    await shot(p, '4-sorgu');
+    assert.ok(await p.locator('[data-clue="0"]').isDisabled());
+    await p.click('[data-person="0"]');
+    assert.match(await speech(p), /Çocukları yanına yaklaştırmam/);
+    await shot(p, '5-dinle');
+    await p.click('[data-clue="0"]');
+    assert.equal(await p.locator('.stars .on').count(), 2);
+    assert.ok(await p.locator('[data-clue="0"]').isDisabled());
+    await p.click('[data-clue="1"]');
+    assert.match(await speech(p), /benim değil/);
+    await shot(p, '6-yakalandi');
+    assert.deepEqual((await saved(p)).eliminated, [0]);
+    await p.click('.inquiry [data-close]');
+    await p.click('#deliver');
+    assert.equal(await p.locator('.gone').count(), 1);
+    await p.click('[data-person="1"]');
+    await p.click('[data-clue="2"]');
+    assert.equal(await p.locator('.stars .on').count(), 2);
+    await p.click('[data-give]');
     await p.waitForSelector('.letter');
-    await shot(p, '4-mektup');
+    await p.waitForTimeout(1500);
+    await shot(p, '7-mektup');
     await p.click('dialog[open] [data-close]');
     assert.match(await p.textContent('#title'), /2 \/ 10/);
     assert.match(await p.textContent('#energy'), /80/);
+    assert.equal((await saved(p)).stars, 2);
     await p.click('#letters');
-    assert.match(await p.textContent('dialog[open]'), /ilk eşyayı geri vermişsin/);
+    assert.match(await p.textContent('dialog[open]'), /ilk eşyayı geri vermişsin[\s\S]*parmak izleri ilk sınıfımın/);
+  },
+  async 'yalancıya vermek onu ele verir'() {
+    const p = await open(seed([part(4)], all));
+    await p.click('#deliver');
+    await p.click('[data-person="2"]');
+    await p.click('[data-give]');
+    assert.match(await speech(p), /takside/);
+    assert.equal(await p.locator('.stars .on').count(), 2);
+    assert.equal((await saved(p)).caseIndex, 0);
   },
   async 'saat geri alınınca dolum kilitlenmez'() {
     const p = await open(seed([part(1)], { energy: { value: 0, at: Date.now() + 864e5 } }));
@@ -118,64 +171,88 @@ const tests = {
     await p.reload();
     await p.waitForSelector('[data-cell]');
     await p.clock.runFor(125000);
-    assert.match(await p.textContent('#energy'), /⚡ 1/);
+    assert.match(await p.textContent('#energy b'), /1/);
   },
-  async 'çift dokunuş kişi seçmez'() {
+  async 'çift dokunuş hiçbir şey seçmez'() {
     for (const height of [640, 560])
       for (const caseIndex of [0, 5, 9]) {
-        const p = await open(seed([part(caseIndex ? 6 : 4)], { caseIndex, clues: [true, true, true] }), { width: 360, height });
+        const p = await open(seed([part(caseIndex ? 6 : 4)], { caseIndex, ...all }), { width: 360, height });
         const b = await p.locator('#deliver').boundingBox();
         const at = [b.x + b.width / 2, b.y + b.height / 2];
         await p.touchscreen.tap(...at);
         await p.waitForTimeout(120);
         await p.touchscreen.tap(...at);
         await p.waitForTimeout(100);
-        const s = await p.evaluate((k) => JSON.parse(localStorage.getItem(k)), KEY);
-        assert.deepEqual([s.caseIndex, s.letters, s.eliminated], [caseIndex, [], []], `${height}px, vaka ${caseIndex}`);
+        const s = await saved(p);
+        assert.deepEqual([s.caseIndex, s.letters, s.eliminated, s.mistakes], [caseIndex, [], [], 0], `${height}px, vaka ${caseIndex}`);
+        assert.equal(await p.locator('.inquiry').count(), 1);
       }
   },
-  async 'yanlış seçimden sonra açıklama görünür'() {
-    const p = await open(seed([part(4)], { clues: [true, true, true] }), { width: 360, height: 560 });
+  async 'final ve onaylı yeniden başlama'() {
+    const p = await open(seed([part(6)], { caseIndex: 9, letters: ids, stars: 20, ...all }));
     await p.click('#deliver');
-    await p.click('[data-claimant="2"]');
-    const y = await p.locator('dialog [role="status"]').boundingBox();
-    assert.match(await p.textContent('dialog [role="status"]'), /Kenan/);
-    assert.ok(y.y >= 0 && y.y + y.height <= 560);
-  },
-  async 'final sahnesi ve baştan başlama'() {
-    const ids = ['semsiye', 'saat', 'ayi', 'kamera', 'muzik', 'bavul', 'gozluk', 'fener', 'daktilo'];
-    const p = await open(seed([part(6)], { caseIndex: 9, letters: ids, clues: [true, true, true] }));
-    await p.click('#deliver');
-    await p.click('[data-claimant="1"]');
+    await p.click('[data-person="1"]');
+    await p.click('[data-give]');
     await p.waitForSelector('.letter');
     await p.click('dialog[open] [data-close]');
-    assert.match(await p.textContent('dialog[open]'), /Nazım Bey nerede/);
-    await shot(p, '5-final');
+    await p.waitForSelector('.film');
+    await shot(p, '8-final');
+    await p.click('.film .skip');
+    assert.match(await p.textContent('dialog[open]'), /Nazım Bey nerede[\s\S]*23 \/ 30/);
     await p.reload();
     await p.waitForSelector('dialog[open]');
     assert.match(await p.textContent('dialog[open]'), /Nazım Bey nerede/);
     await p.click('#restart');
+    assert.equal((await saved(p)).done, true);
+    await p.click('#restart-yes');
     assert.match(await p.textContent('#title'), /1 \/ 10/);
+    assert.equal((await saved(p)).energy.value, 80);
   },
-  async 'küçük ve büyük ekranda taşma yok, kutu görünür'() {
-    for (const size of [{ width: 360, height: 640 }, { width: 390, height: 844 }, { width: 800, height: 1200 }]) {
-      const p = await open(seed([part(4), part(2)], { clues: [true, true, true] }), size);
+  async 'ses kapatılır ve hatırlanır; ses engelliyse oyun yürür'() {
+    const p = await open(seed([part(1), part(1)]));
+    await p.click('#sound');
+    assert.equal(await p.getAttribute('#sound', 'aria-pressed'), 'true');
+    await p.reload();
+    await p.waitForSelector('[data-cell]');
+    assert.equal(await p.getAttribute('#sound', 'aria-pressed'), 'true');
+    await p.addInitScript(() => { window.AudioContext = class { constructor() { throw new Error('engelli'); } }; localStorage.removeItem('kayip-esya-ses'); });
+    await p.reload();
+    await p.waitForSelector('[data-cell]');
+    await drag(p, 0, 1);
+    assert.equal(await level(p, 1), '2');
+  },
+  async 'ekran boyları: taşma yok, düğmeler görünür'() {
+    for (const size of [{ width: 360, height: 560 }, { width: 360, height: 640 }, { width: 390, height: 844 }, { width: 800, height: 1200 }]) {
+      const p = await open(seed([part(4), part(2)], all), size);
       const o = await p.evaluate(() => {
         const r = (s) => document.querySelector(s).getBoundingClientRect();
         return { sw: document.documentElement.scrollWidth, box: r('#box').bottom, cell: r('[data-cell]').width };
       });
       assert.ok(o.sw <= size.width, `yatay taşma ${size.width}`);
       assert.ok(o.box <= size.height, `kutu ekran dışında ${size.height}: ${o.box}`);
-      assert.ok(o.cell >= 44, `göz küçük: ${o.cell}`);
-      await shot(p, `6-ekran-${size.width}`);
+      assert.ok(o.cell >= (size.height < 640 ? 38 : 44), `göz küçük: ${o.cell}`);
+      await shot(p, `9-ekran-${size.width}x${size.height}`);
+      await p.click('#deliver');
+      await p.click('[data-person="1"]');
+      const q = await p.evaluate(() => {
+        const d = document.querySelector('dialog[open]');
+        return { over: d.scrollWidth - d.clientWidth, give: document.querySelector('[data-give]').getBoundingClientRect().bottom };
+      });
+      assert.ok(q.over <= 0, 'sorguda yatay taşma');
+      assert.ok(q.give <= size.height, `ver düğmesi ekran dışında ${size.height}: ${q.give}`);
+      await shot(p, `9-sorgu-${size.width}x${size.height}`);
     }
   },
 };
 let failed = 0;
-for (const [name, fn] of Object.entries(tests)) {
-  try { await fn(); console.log('ok  ', name); }
-  catch (e) { failed++; console.log('FAIL', name, '\n    ', e.message.split('\n').slice(0, 4).join('\n     ')); }
-}
+const queue = Object.entries(tests);
+const worker = async () => {
+  for (let t; (t = queue.shift());) {
+    try { await t[1](); console.log('ok  ', t[0]); }
+    catch (e) { failed++; console.log('FAIL', t[0], '\n    ', e.message.split('\n').slice(0, 6).join('\n     ')); }
+  }
+};
+await Promise.all([worker(), worker(), worker()]);
 if (errors.length) { failed++; console.log('FAIL konsol hataları', errors); }
 await browser.close();
 await server.close();

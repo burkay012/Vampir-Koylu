@@ -5,10 +5,6 @@ const c = (id, item, maxLevel, owner, clues, claimants, thanks, letter) => ({
 
 // look: ten, saç, saç rengi, şapka, sakal/bıyık, gözlük, giysi rengi, aksesuar (bkz. people.js)
 
-export const INTRO =
-  'Kayıp Eşya Bürosu\'nun yeni memuru sensin. Eski memur Nazım Bey bir gece ışığı açık bırakıp gitmiş. ' +
-  'Masada kırık eşyalarla dolu bir kutu ve bir not duruyor: “Hepsi sahibini bulsun. O zaman beni anlarsın.”';
-
 export const ENDING =
   'Elif pusulayı avucuna alıyor. İğne kuzeyi göstermiyor; titreyip açık denize dönüyor. ' +
   '“Babamı hiç görmedim,” diyor. “Ama bu iğne onu tanıyor.”';
