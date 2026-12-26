@@ -76,8 +76,10 @@ footer { width: 100%; }
 #box small { display: block; font-weight: 400; color: var(--mist); font-size: 13px; }
 #box:active svg { transform: rotate(-5deg) scale(.95); }
 #box.closed svg { opacity: .4; }
-#deliver { background: linear-gradient(#ffdc8a, #eda93a); color: var(--ink); box-shadow: inset 0 2px 0 #fff8, 0 4px 0 #8a5a18, 0 0 22px #ffc55e80; animation: call 1.6s ease-in-out infinite; }
-@keyframes call { 50% { box-shadow: inset 0 2px 0 #fff8, 0 4px 0 #8a5a18, 0 0 34px #ffc55e; } }
+#deliver { background: linear-gradient(#ffdc8a, #eda93a); color: var(--ink); box-shadow: inset 0 2px 0 #fff8, 0 4px 0 #8a5a18, 0 0 22px #ffc55e80; position: relative; }
+#deliver::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: 0 0 34px 4px #ffc55e; opacity: 0; animation: call 1.6s ease-in-out infinite; }
+.covered #office .rain, .covered #deliver::after { animation: none; }
+@keyframes call { 50% { opacity: 1; } }
 
 #toast {
   position: fixed; left: 50%; top: 36%; width: max-content; max-width: min(100vw - 40px, 400px); transform: translate(-50%, 8px) rotate(-1deg);
@@ -93,6 +95,7 @@ footer { width: 100%; }
 /* sahne hareketleri */
 .rain { animation: rain 1.1s linear infinite; }
 @keyframes rain { to { transform: translate(-28px, 100px); } }
+#office .rain { animation-timing-function: steps(13); } /* saniyede ~12 kare: ucuz telefonda pil dostu */
 .film .rain { animation-duration: 1.5s; animation-name: rain-far; }
 @keyframes rain-far { to { transform: translate(-60px, 520px); } }
 .glow { animation: glow 4s ease-in-out infinite; }
@@ -187,6 +190,7 @@ dialog::backdrop { background: #050d12d9; }
 @keyframes sweat { from { transform: translateY(-5px); } 70% { opacity: 1; } to { transform: translateY(16px); opacity: 0; } }
 .speech { flex: none; min-height: 88px; padding: 10px 14px; border-radius: 12px; background: var(--sheet); color: var(--ink); font: 16px/1.35 var(--serif); }
 .speech b { font: 700 13px/1.3 system-ui, sans-serif; color: #7b4b22; }
+.rule { font-size: 13px; line-height: 1.2; color: var(--mist); text-align: center; }
 .evidence { display: grid; gap: 6px; }
 .evidence button { padding: 6px 12px; border-radius: 7px; background: linear-gradient(#ffe9b8, #e9c889); color: var(--ink); text-align: left; font-size: 14px; line-height: 1.25; font-weight: 600; box-shadow: 0 3px 0 #7a4c2b; }
 .evidence button:disabled { background: #ffffff16; color: #b9cdc7; box-shadow: none; font-weight: 400; }

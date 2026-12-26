@@ -41,3 +41,8 @@ test('her yalancı büyüteçsiz de yakalanabilir, sahip hiç yakalanmaz', () =>
       assert.ok(p.confess?.trim(), `${c.id}: ${p.name}`);
     });
 });
+test('sözüyle açıkça çelişen iz yıldız götürmez', () => {
+  const caught = (id, name) => CASES.find((c) => c.id === id).claimants.find((p) => p.name === name).caught;
+  assert.deepEqual(caught('fener', 'Madenci Bekir'), [0, 1, 2]);
+  assert.deepEqual(caught('semsiye', 'Şoför Kenan'), [0, 1, 2]);
+});

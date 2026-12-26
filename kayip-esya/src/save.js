@@ -21,9 +21,9 @@ function valid(s) {
   );
 }
 
-// İlk sürümde vaka başına en fazla 1 yıldız vardı, sorgu yoktu.
+// İlk sürümde yalnız hatasız teslim 1 yıldız verirdi, sorgu yoktu. Şimdi hatasız 3, hatalı en az 1.
 const upgrade = (s) =>
-  s && s.mistakes === undefined ? { ...s, tried: [], mistakes: s.eliminated?.length ?? 0, stars: s.stars * 3 } : s;
+  s && s.mistakes === undefined ? { ...s, tried: [], mistakes: s.eliminated?.length ?? 0, stars: 2 * s.stars + (s.letters?.length ?? 0) } : s;
 
 export function load(storage, now) {
   try {

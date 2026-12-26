@@ -138,6 +138,7 @@ export function start(root, storage) {
     dialog.className = kind;
     dialog.innerHTML = html;
     if (!dialog.open) dialog.showModal();
+    root.classList.add('covered'); // arkadaki animasyonlar boşuna çalışmasın
     dialog.scrollTop = 0;
     if (guard) {
       const el = dialog.firstElementChild;
@@ -147,6 +148,10 @@ export function start(root, storage) {
   }
   dialog.addEventListener('close', () => {
     dialog.innerHTML = '';
+    root.classList.remove('covered');
+    const top = $('.scene header'); // kapatma düğmesine ikinci dokunuş alttaki düğmeye geçmesin
+    top.inert = true;
+    setTimeout(() => { top.inert = false; }, TAP_GUARD_MS);
     const f = onClose;
     onClose = null;
     f?.();
@@ -166,7 +171,7 @@ export function start(root, storage) {
     show(`<div class="hero">${itemSvg('pusula', 1, 1)}</div><h2>Nazım Bey nerede?</h2>
       <p>2. bölümde denize açılıyoruz. Bu bölümde topladığın yıldız: ★ ${state.stars} / ${CASES.length * 3}</p>
       <button class="main" data-close>Kapat</button><button id="restart">Baştan oyna</button>`);
-  const showFinale = () => film(root, FINALE, showEnding);
+  const showFinale = () => film(root, FINALE, showEnding, 'Bitir');
   const askRestart = () =>
     show(`<div><h2>Baştan başlansın mı?</h2><p>Mektup parçaların ve yıldızların silinir. Enerjin kalır.</p>
       <button class="main" data-close>Vazgeç</button><button id="restart-yes">Evet, baştan başla</button></div>`, { guard: true });
@@ -199,7 +204,8 @@ export function start(root, storage) {
     setState(r.state);
     play({ caught: 'caught', wrong: 'wrong', confirm: 'clue', soft: 'page' }[r.result]);
     if (r.result === 'wrong') navigator.vibrate?.(60);
-    drawInquiry({ result: r.result, text: reply(current().claimants[sel], r.result, clue) });
+    drawInquiry({ result: r.result, text: reply(current().claimants[sel], r.result) });
+    dialog.querySelector(`[data-person="${sel}"]`).focus({ focusVisible: false });
   }
   function give() {
     const c = current();

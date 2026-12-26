@@ -134,6 +134,7 @@ const tests = {
     await shot(p, '5-dinle');
     await p.click('[data-clue="0"]');
     assert.equal(await p.locator('.stars .on').count(), 2);
+    assert.match(await speech(p), /çelişmiyor/);
     assert.ok(await p.locator('[data-clue="0"]').isDisabled());
     await p.click('[data-clue="1"]');
     assert.match(await speech(p), /benim değil/);
@@ -188,6 +189,58 @@ const tests = {
         assert.equal(await p.locator('.inquiry').count(), 1);
       }
   },
+  async 'çift dokunuş korumaları: tamamlanma, teslim, yeniden başlama, kapatma'() {
+    const twice = async (p, sel) => {
+      const b = await p.locator(sel).boundingBox();
+      const at = [b.x + b.width / 2, b.y + b.height / 2];
+      await p.touchscreen.tap(...at);
+      await p.waitForTimeout(120);
+      await p.touchscreen.tap(...at);
+      await p.waitForTimeout(150);
+    };
+    let p = await open(seed([part(3), part(3)], { clues: [true, true, false] }));
+    await drag(p, 0, 1);
+    await p.touchscreen.tap(195, 420);
+    await p.waitForTimeout(150);
+    assert.equal(await p.locator('.reveal').count(), 1, 'tamamlanma anı atlandı');
+
+    p = await open(seed([part(4)], all), { width: 360, height: 640 });
+    await p.click('#deliver');
+    await p.click('[data-person="1"]');
+    // İkinci dokunuş mektubun kapatma düğmesine denk gelse bile mektup kalmalı.
+    await p.evaluate(() => { document.querySelector('[data-give]').click(); });
+    const c = await p.locator('dialog[open] [data-close]').boundingBox();
+    await p.touchscreen.tap(c.x + c.width / 2, c.y + c.height / 2);
+    await p.waitForTimeout(100);
+    assert.equal(await p.locator('.letter').count(), 1, 'mektup okunmadan kapandı');
+
+    p = await open(seed([], { caseIndex: 9, letters: [...ids, 'pusula'], done: true }));
+    await twice(p, '#restart');
+    const yes = await p.locator('#restart-yes').boundingBox();
+    assert.ok(yes, 'onay penceresi kapandı');
+    p = await open(seed([], { caseIndex: 9, letters: [...ids, 'pusula'], done: true }));
+    await p.touchscreen.tap(...await p.locator('#restart').boundingBox().then((b) => [b.x + b.width / 2, b.y + b.height / 2]));
+    await p.touchscreen.tap(yes.x + yes.width / 2, yes.y + yes.height / 2);
+    await p.waitForTimeout(100);
+    assert.equal((await saved(p)).done, true, 'onaysız sıfırlandı');
+
+    p = await open(seed([part(4)], all));
+    await p.click('#deliver');
+    await p.waitForTimeout(600);
+    await twice(p, '.inquiry [data-close]');
+    assert.equal(await p.getAttribute('#sound', 'aria-pressed'), 'false', 'ses yanlışlıkla kapandı');
+  },
+  async 'pencere açıkken arkadaki animasyonlar durur'() {
+    const p = await open(seed([part(4)], all));
+    const running = () => p.evaluate(() => document.getAnimations().filter((a) => a.effect.target.closest('#office, .actions') && a.playState === 'running').length);
+    assert.ok(await running() > 0);
+    await p.click('#deliver');
+    assert.equal(await running(), 0);
+    await p.click('.inquiry [data-close]');
+    await p.waitForSelector('#app:not(.covered)'); // kapanma olayı bir sonraki adımda gelir
+    await p.waitForTimeout(100);
+    assert.ok(await running() > 0, 'kapanınca sürmedi');
+  },
   async 'final ve onaylı yeniden başlama'() {
     const p = await open(seed([part(6)], { caseIndex: 9, letters: ids, stars: 20, ...all }));
     await p.click('#deliver');
@@ -197,6 +250,8 @@ const tests = {
     await p.click('dialog[open] [data-close]');
     await p.waitForSelector('.film');
     await shot(p, '8-final');
+    for (let i = 0; i < 2; i++) { await p.waitForTimeout(400); await p.click('.film .next'); }
+    assert.equal(await p.textContent('.film .next'), 'Bitir');
     await p.click('.film .skip');
     assert.match(await p.textContent('dialog[open]'), /Nazım Bey nerede[\s\S]*23 \/ 30/);
     await p.reload();

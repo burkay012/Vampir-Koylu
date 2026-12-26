@@ -44,6 +44,10 @@ test('ilk sürümün kaydı ilerlemeyi kaybetmeden açılır', () => {
   assert.equal(s.mistakes, 1);
   assert.deepEqual(s.tried, []);
 });
+test('ilk sürümde yanlışla çözülen eşya da 1 yıldız alır', () => {
+  const { tried, mistakes, ...old } = newGame(0);
+  assert.equal(load(store(JSON.stringify({ ...old, caseIndex: 2, stars: 1, letters: ['semsiye', 'saat'] })), 9).stars, 4);
+});
 test('sayı olmayan vaka numarası yeni oyun açar', () => {
   for (const caseIndex of ['length', '0']) assert.deepEqual(load(store(JSON.stringify({ ...g, caseIndex })), 7), newGame(7));
 });
