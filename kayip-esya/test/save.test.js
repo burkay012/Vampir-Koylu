@@ -35,3 +35,15 @@ test('depolama kapalıysa oyun çökmez', () => {
   assert.equal(save(broken, g), false);
   assert.deepEqual(load(broken, 7), newGame(7));
 });
+
+test('ilk sürümün kaydı ilerlemeyi kaybetmeden açılır', () => {
+  const { tried, mistakes, ...old } = newGame(0);
+  const s = load(store(JSON.stringify({ ...old, caseIndex: 2, stars: 2, letters: ['semsiye', 'saat'], eliminated: [0] })), 9);
+  assert.equal(s.caseIndex, 2);
+  assert.equal(s.stars, 6);
+  assert.equal(s.mistakes, 1);
+  assert.deepEqual(s.tried, []);
+});
+test('sayı olmayan vaka numarası yeni oyun açar', () => {
+  for (const caseIndex of ['length', '0']) assert.deepEqual(load(store(JSON.stringify({ ...g, caseIndex })), 7), newGame(7));
+});

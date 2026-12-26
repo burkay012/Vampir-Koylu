@@ -1,12 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { newGame, tapBox, move, useLens, deliver } from '../src/game.js';
+import { newGame, tapBox, move, useLens, deliver, confront, caseStars } from '../src/game.js';
 
 const mk = (id, maxLevel, owner) => ({
   id, item: id, maxLevel, owner, letter: `m-${id}`, clues: ['a', 'b', 'c'],
-  claimants: ['x', 'y', 'z'].map((name) => ({ name, statement: '…' })),
+  claimants: ['x', 'y', 'z'].map((name) => ({ name, statement: '…', caught: [] })),
 });
 const CASES = [mk('bir', 4, 1), mk('iki', 5, 0)];
+CASES[0].claimants[0].caught = [1];
+CASES[0].claimants[2].caught = [0, 1];
 const part = (level) => ({ kind: 'part', level });
 const lens = (level) => ({ kind: 'lens', level });
 const withBoard = (cells, extra = {}) => {
@@ -109,6 +111,41 @@ test('seviye 3 büyüteç üçüncü ipucunu açar ve harcanır', () => {
   assert.deepEqual(r.state.clues, [false, false, true]);
   assert.equal(r.state.board[0], null);
 });
+test('ipucu açılınca kalan büyüteçler raftan kalkar', () => {
+  const r = useLens(withBoard([lens(3), lens(1), part(2), lens(2)]), 0);
+  assert.deepEqual(r.state.board.filter(Boolean), [part(2)]);
+});
+const ready = (extra) => withBoard([part(4)], { clues: [true, true, true], ...extra });
+const ask = (s, who, clue) => confront(s, CASES, who, clue);
+test('çelişen iz yalancıyı yakalar', () => {
+  const r = ask(ready(), 0, 1);
+  assert.equal(r.result, 'caught');
+  assert.deepEqual(r.state.eliminated, [0]);
+  assert.equal(r.state.mistakes, 0);
+  assert.equal(ask(r.state, 0, 0).error, 'gone');
+});
+test('çelişmeyen iz bir yıldız götürür, tekrarı götürmez', () => {
+  const r = ask(ready(), 0, 0);
+  assert.equal(r.result, 'wrong');
+  assert.equal(r.state.mistakes, 1);
+  assert.deepEqual(r.state.eliminated, []);
+  assert.deepEqual(ask(r.state, 0, 0), { state: r.state, error: 'tried' });
+});
+test('büyüteç izi sahibi doğrular, yalancıda ceza vermez', () => {
+  assert.equal(ask(ready(), 1, 2).result, 'confirm');
+  const soft = ask(ready(), 0, 2);
+  assert.equal(soft.result, 'soft');
+  assert.equal(soft.state.mistakes, 0);
+});
+test('sahibe yanlış iz göstermek yıldız götürür', () => assert.equal(ask(ready(), 1, 0).result, 'wrong'));
+test('kapalı iz ya da yarım eşyayla sorgu olmaz', () => {
+  assert.equal(ask(ready({ clues: [true, true, false] }), 0, 2).error, 'locked');
+  assert.equal(ask(withBoard([part(3)], { clues: [true, true, true] }), 0, 1).error, 'not-ready');
+});
+test('kaç hata olursa olsun 1 yıldız kalır', () => {
+  assert.equal(caseStars(ready({ mistakes: 5 })), 1);
+  assert.equal(deliver(ready({ mistakes: 5 }), CASES, 1, 0).state.stars, 1);
+});
 test('küçük büyüteç kullanılamaz', () => {
   const s = withBoard([lens(2)]);
   assert.deepEqual(useLens(s, 0).state, s);
@@ -127,16 +164,17 @@ test('doğru teslim yeni eşyaya geçirir ve ödül verir', () => {
   assert.deepEqual(r.state.eliminated, []);
   assert.deepEqual(r.state.letters, ['bir']);
   assert.equal(r.state.energy.value, 50);
-  assert.equal(r.state.stars, 1);
+  assert.equal(r.state.stars, 3);
+  assert.equal(r.state.mistakes, 0);
 });
-test('yanlış teslim kişiyi eler, enerji almaz, yıldızı götürür', () => {
+test('yanlış teslim kişiyi eler, enerji almaz, bir yıldız götürür', () => {
   const s = withBoard([part(4)]);
   const wrong = deliver(s, CASES, 0, 0);
   assert.equal(wrong.correct, false);
   assert.deepEqual(wrong.state.eliminated, [0]);
   assert.equal(wrong.state.energy.value, 60);
   assert.equal(deliver(wrong.state, CASES, 0, 0).error, 'eliminated');
-  assert.equal(deliver(wrong.state, CASES, 1, 0).state.stars, 0);
+  assert.equal(deliver(wrong.state, CASES, 1, 0).state.stars, 2);
 });
 test('ikinci dokunuş ödülü tekrarlamaz', () => {
   const once = deliver(withBoard([part(4)]), CASES, 1, 0).state;
@@ -175,6 +213,6 @@ test('200 oyunun hepsi tıkanmadan biter', () => {
         s = r.state;
       }
     }
-    assert.equal(s.stars, 10);
+    assert.equal(s.stars, 30);
   }
 });

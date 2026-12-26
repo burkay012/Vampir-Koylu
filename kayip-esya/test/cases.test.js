@@ -33,3 +33,11 @@ test('ipuçları kimsenin adını vermez', () => {
     for (const p of c.claimants)
       for (const clue of c.clues) assert.ok(!clue.includes(p.name.split(' ').at(-1)), `${c.id}: ${clue}`);
 });
+test('her yalancı büyüteçsiz de yakalanabilir, sahip hiç yakalanmaz', () => {
+  for (const c of CASES)
+    c.claimants.forEach((p, i) => {
+      if (i === c.owner) return assert.deepEqual(p.caught, [], c.id);
+      assert.ok(p.caught.some((k) => k < 2), `${c.id}: ${p.name}`);
+      assert.ok(p.confess?.trim(), `${c.id}: ${p.name}`);
+    });
+});

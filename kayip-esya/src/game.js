@@ -7,7 +7,7 @@ const PART_CHANCE = 0.75;
 
 const put = (arr, i, v) => arr.map((x, k) => (k === i ? v : x)); // Array.with eski WebView'larda yok
 const emptyBoard = () => Array(CELLS).fill(null);
-const freshCase = () => ({ board: emptyBoard(), clues: [false, false, false], eliminated: [] });
+const freshCase = () => ({ board: emptyBoard(), clues: [false, false, false], eliminated: [], tried: [], mistakes: 0 });
 
 export function newGame(now) {
   return { caseIndex: 0, ...freshCase(), energy: { value: MAX, at: now }, stars: 0, letters: [], done: false };
@@ -62,7 +62,26 @@ export function move(state, cases, from, to) {
 export function useLens(state, cell) {
   const c = state.board[cell];
   if (c?.kind !== 'lens' || c.level !== LENS_MAX || state.clues[2]) return { state };
-  return { state: { ...state, board: put(state.board, cell, null), clues: put(state.clues, 2, true) } };
+  const board = state.board.map((p) => (p?.kind === 'lens' ? null : p)); // artık işe yaramazlar
+  return { state: { ...state, board, clues: put(state.clues, 2, true) } };
+}
+
+export const caseStars = (state) => Math.max(1, 3 - state.mistakes);
+
+/** Kişiye bir iz gösterir. */
+export function confront(state, cases, person, clue) {
+  if (state.done || !isComplete(state, cases)) return { state, error: 'not-ready' };
+  if (state.eliminated.includes(person)) return { state, error: 'gone' };
+  if (!state.clues[clue]) return { state, error: 'locked' };
+  const key = `${person}-${clue}`;
+  if (state.tried.includes(key)) return { state, error: 'tried' };
+
+  const c = cases[state.caseIndex];
+  const next = { ...state, tried: [...state.tried, key] };
+  if (c.claimants[person].caught.includes(clue))
+    return { state: { ...next, eliminated: [...state.eliminated, person] }, result: 'caught' };
+  if (clue === 2) return { state: next, result: person === c.owner ? 'confirm' : 'soft' };
+  return { state: { ...next, mistakes: state.mistakes + 1 }, result: 'wrong' };
 }
 
 export function deliver(state, cases, claimant, now) {
@@ -72,7 +91,7 @@ export function deliver(state, cases, claimant, now) {
 
   const c = cases[state.caseIndex];
   if (claimant !== c.owner)
-    return { state: { ...state, eliminated: [...state.eliminated, claimant] }, correct: false };
+    return { state: { ...state, eliminated: [...state.eliminated, claimant], mistakes: state.mistakes + 1 }, correct: false };
 
   const last = state.caseIndex === cases.length - 1;
   return {
@@ -82,7 +101,7 @@ export function deliver(state, cases, claimant, now) {
       ...freshCase(),
       caseIndex: last ? state.caseIndex : state.caseIndex + 1,
       energy: grant(state.energy, REWARD, now),
-      stars: state.stars + (state.eliminated.length ? 0 : 1),
+      stars: state.stars + caseStars(state),
       letters: [...state.letters, c.id],
       done: last,
     },
